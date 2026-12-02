@@ -1,0 +1,237 @@
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e9e5d8, #121110);
+  --body: light-dark(#d9d3c1, #2c2b29);
+  --body-edge: light-dark(#b3ac96, #171614);
+  --key: light-dark(#f4f1e6, #4d4b48);
+  --key-text: light-dark(#2a2a2a, #f1ede0);
+  --key-edge: light-dark(#a9a28b, #151412);
+  --lcd: light-dark(#b9c59e, #1a1304);
+  --lcd-text: light-dark(#1e2a14, #ffb000);
+  --lcd-glow: light-dark(transparent, rgba(255, 176, 0, 0.6));
+  --lcd-frame: light-dark(#a7a08b, #111);
+  --tab-bg: light-dark(#c5bea9, #1f1e1c);
+  --tab-text: light-dark(#5a5545, #a29e92);
+  --accent: #2e7d8c;
+  --mono: ui-monospace, "Courier New", monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--page);
+  font-family: var(--mono);
+}
+
+
+.calculator {
+  width: min(100%, 340px);
+  padding: 20px 20px 26px;
+  border-radius: 20px;
+  background: var(--body);
+  box-shadow:
+    inset 0 2px 0 light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .08)),
+    0 8px 0 var(--body-edge),
+    0 20px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  background: var(--tab-bg);
+}
+
+.tab,
+.theme-btn {
+  border: 0;
+  background: none;
+  color: var(--tab-text);
+  padding: 9px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.tab {
+  flex: 1;
+}
+
+.tab.active {
+  background: var(--key);
+  color: var(--key-text);
+}
+
+.theme-btn {
+  width: 40px;
+}
+
+
+.display,
+.result {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 70px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  word-break: break-all;
+  background: var(--lcd);
+  color: var(--lcd-text);
+  text-shadow: 0 0 8px var(--lcd-glow);
+  border: 4px solid var(--lcd-frame);
+  border-radius: 8px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35);
+  font-size: clamp(1.7rem, 9vw, 2.3rem);
+}
+
+.display:empty::before {
+  content: "0";
+  opacity: 0.45;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); 
+  gap: 14px 12px;
+}
+
+.btn {
+  --k: var(--key);
+  --kt: var(--key-text);
+  --ke: var(--key-edge);
+  padding: 18px 0;
+  font: 700 1.2rem var(--mono);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--k);
+  color: var(--kt);
+  box-shadow: 0 5px 0 var(--ke);
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+
+.btn:active,
+.btn.pressed {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ke);
+}
+
+.operator {
+  --k: #6d6b66;
+  --kt: #fff;
+  --ke: #3a3936;
+}
+
+.clear {
+  --k: #d9552b;
+  --kt: #fff;
+  --ke: #8a3115;
+}
+
+.equals {
+  --k: var(--accent);
+  --kt: #fff;
+  --ke: #1a4952;
+  grid-row: span 2;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+/* ===== Currency converter ===== */
+.convert {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.convert input,
+.convert select {
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: var(--key);
+  color: var(--key-text);
+  font: inherit;
+}
+
+.convert input {
+  padding: 14px;
+  font-size: 1.3rem;
+}
+
+.convert select {
+  padding: 12px 6px;
+}
+
+.convert-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); 
+  gap: 8px;
+  align-items: center;
+}
+
+#swap {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.result {
+  font-size: clamp(1.3rem, 6.5vw, 1.7rem);
+  margin: 0;
+}
+
+.status {
+  font-size: 0.72rem;
+  color: var(--tab-text);
+  text-align: right;
+}
+
+.btn:focus-visible,
+.tab:focus-visible,
+.theme-btn:focus-visible,
+#swap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 300px) {
+  .calculator { padding: 14px 14px 20px; }
+  .buttons { gap: 10px 8px; }
+  .btn { padding: 14px 0; font-size: 1rem; }
+  .display { font-size: 1.5rem; }
+}
