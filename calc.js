@@ -18,14 +18,6 @@ let currentInput = "";
 let previousInput = "";
 let operator = null;
 
-// ===== HELPERS =====
-function updateDisplay() {
-  display.textContent =
-    previousInput +
-    (operator ? operator : "") +
-    currentInput;
-}
-
 function calculate() {
   if (previousInput === "" || currentInput === "" || !operator) return null;
   const prev = Number(previousInput);

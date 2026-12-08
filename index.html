@@ -1,46 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculator</title>
-<link rel="stylesheet" href="calc.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="calc.css">
 </head>
 <body>
-<div class="calculator">
-  <!-- Display -->
-  <div class="display" id="display"></div>
 
-  <!-- Buttons grid -->
-  <div class="buttons">
-    <!-- Row 1 -->
-    <button class="btn clear" id="clear">C</button>
-    <button class="btn clear" id="clearonce">CE</button>
-    <button class="btn operator" data-operator="/">/</button>
-    <button class="btn operator" data-operator="*">*</button>
-    <button class="btn operator" data-operator="-">-</button>
-    <!-- Row 2 -->
-    <button class="btn number" data-number="7">7</button>
-    <button class="btn number" data-number="8">8</button>
-    <button class="btn number" data-number="9">9</button>
-    <button class="btn operator" data-operator="+">+</button>
-    <!-- Row 3 -->
-    <button class="btn number" data-number="4">4</button>
-    <button class="btn number" data-number="5">5</button>
-    <button class="btn number" data-number="6">6</button>
-    <button class="btn equals" id="equals">=</button>
-    <!-- Row 4 -->
-    <button class="btn number" data-number="1">1</button>
-    <button class="btn number" data-number="2">2</button>
-    <button class="btn number" data-number="3">3</button>
-    <!-- Row 5 -->
-    <button class="btn number zero" data-number="0">0</button>
-    <button class="btn number" data-number=".">.</button>
-  </div>
+  <div class="calculator">
+  <div class="tabs">
+  <button class="tab active" data-mode="calc">Calculator</button>
+  <button class="tab" data-mode="convert">Currency</button>
+  <button class="theme-btn" id="theme-toggle" aria-label="Switch theme">◐</button>
 </div>
 
-<script src="calc.js">
+  <div id="calc-view">
+      <div class="display" id="display"></div>
 
-</script>
+<div class="buttons">
+  <button class="btn clear" id="clear">C</button>
+  <button class="btn clear" id="clearonce">⌫</button>
+  <button class="btn operator" data-operator="/">÷</button>
+  <button class="btn operator" data-operator="*">×</button>
+
+  <button class="btn number" data-number="7">7</button>
+  <button class="btn number" data-number="8">8</button>
+  <button class="btn number" data-number="9">9</button>
+  <button class="btn operator" data-operator="-">−</button>
+
+  <button class="btn number" data-number="4">4</button>
+  <button class="btn number" data-number="5">5</button>
+  <button class="btn number" data-number="6">6</button>
+  <button class="btn operator" data-operator="+">+</button>
+
+  <button class="btn number" data-number="1">1</button>
+  <button class="btn number" data-number="2">2</button>
+  <button class="btn number" data-number="3">3</button>
+  <button class="btn equals" id="equals">=</button>
+
+  <button class="btn number zero" data-number="0">0</button>
+  <button class="btn number" data-number=".">.</button>
+</div>
+  </div>
+
+  <div id="convert-view" class="convert" hidden>
+    <input type="number" id="amount" value="1" min="0">
+    <select id="from"></select>
+    <button id="swap">⇄</button>
+    <select id="to"></select>
+    <div class="result" id="result">—</div>
+    <div class="status" id="status"></div>
+  </div>
+</div>
+  <script src="calc.js"></script>
 </body>
 </html>
